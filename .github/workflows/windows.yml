@@ -1,0 +1,71 @@
+name: Build Larp Trinus Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      include_openvr:
+        description: Compilar também o driver OpenVR experimental
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: windows-3.25
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Preparar Python x64
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+
+      - name: Baixar e verificar FFmpeg LGPL
+        shell: pwsh
+        run: ./tools/fetch-ffmpeg.ps1
+
+      - name: Testar e empacotar
+        shell: pwsh
+        env:
+          INCLUDE_OPENVR: ${{ inputs.include_openvr }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $parameters = @{
+            FfmpegPath = "$PWD/.build/ffmpeg/bin/ffmpeg.exe"
+            FfmpegNotices = "$PWD/.build/ffmpeg/notices"
+            PythonExe = 'python'
+          }
+          if ($env:INCLUDE_OPENVR -eq 'true') { $parameters.OpenVR = $true }
+          ./build-windows.ps1 @parameters
+
+      - name: Preparar ZIP e checksum
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not (Test-Path 'dist/Larp-Trinus/Larp-Trinus.exe')) { throw 'EXE ausente' }
+          New-Item -ItemType Directory -Force artifacts | Out-Null
+          $paths = @('dist/Larp-Trinus')
+          if (Test-Path 'dist/LarpTrinusOpenVR') { $paths += 'dist/LarpTrinusOpenVR' }
+          Compress-Archive -Path $paths -DestinationPath 'artifacts/Larp-Trinus-Windows-3.25.zip' -Force
+          $hash = (Get-FileHash 'artifacts/Larp-Trinus-Windows-3.25.zip' -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content 'artifacts/SHA256.txt' "$hash  Larp-Trinus-Windows-3.25.zip" -Encoding ascii
+
+      - name: Publicar pacote como artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: Larp-Trinus-Windows-3.25
+          path: windows-3.25/artifacts/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

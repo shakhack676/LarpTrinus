@@ -1,0 +1,20 @@
+{
+  "version": "n8.1.4-43-gfc652537fd",
+  "ffmpegCommit": "fc652537fd46691a7f29c9dcd2de4aaca45cec6f",
+  "recipeCommit": "ffcad35d070bd4931eca7d11357d5bf17a106f5a",
+  "archive": {
+    "file": "ffmpeg.zip",
+    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-22-12-44/ffmpeg-n8.1.4-43-gfc652537fd-win64-lgpl-8.1.zip",
+    "sha256": "e4abfdfd628137c9ac3fd34b828883e781ad25483ede5aa63139de30a0d9b9a4"
+  },
+  "source": {
+    "file": "ffmpeg-source.tar.gz",
+    "url": "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/fc652537fd46691a7f29c9dcd2de4aaca45cec6f",
+    "sha256": "b16bb2c2a0affb8d50051d928d151b2879312e13a81f8fa3943b48fffdfcc56c"
+  },
+  "recipes": {
+    "file": "build-recipes.tar.gz",
+    "url": "https://codeload.github.com/BtbN/FFmpeg-Builds/tar.gz/ffcad35d070bd4931eca7d11357d5bf17a106f5a",
+    "sha256": "2ce0c13f725354eac646664aad24fec389b70054fb354da8a0c93a7ec65cb810"
+  }
+}

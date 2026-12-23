@@ -1,0 +1,7 @@
+{
+  "alwaysActivate": true,
+  "name": "larptrinus",
+  "directory": "",
+  "resourceOnly": false,
+  "hmd_presence": ["*.*"]
+}

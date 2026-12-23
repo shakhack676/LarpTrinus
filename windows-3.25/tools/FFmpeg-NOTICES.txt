@@ -1,0 +1,18 @@
+Este pacote usa FFmpeg, https://ffmpeg.org/, na variante LGPL do projeto
+FFmpeg-Builds. A versão e os hashes estão em ffmpeg-lock.json.
+
+O arquivo ffmpeg-source.tar.gz contém o código-fonte do commit exato do FFmpeg.
+O arquivo build-recipes.tar.gz contém as receitas e scripts da compilação
+publicada. A licença extraída do pacote acompanha FFmpeg-LICENSE.txt. No
+Windows, o build registra também as saídas de ffmpeg -version, -buildconf e -L.
+
+Origem do binário e receita
+https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-22-12-44
+https://github.com/BtbN/FFmpeg-Builds/tree/ffcad35d070bd4931eca7d11357d5bf17a106f5a
+https://github.com/FFmpeg/FFmpeg/tree/fc652537fd46691a7f29c9dcd2de4aaca45cec6f
+
+As receitas incluem referências às dependências usadas pela distribuição.
+Antes de redistribuir publicamente, confira as licenças e obtenha o código
+correspondente das demais bibliotecas exigidas pela configuração efetiva.
+Consulte https://ffmpeg.org/legal.html. Este arquivo não substitui as
+obrigações de licença da distribuição.
