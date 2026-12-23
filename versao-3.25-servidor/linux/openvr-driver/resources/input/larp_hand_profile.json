@@ -1,0 +1,10 @@
+{
+  "jsonid": "input_profile",
+  "controller_type": "larp_hand",
+  "resource_root": "larptrinus",
+  "input_bindingui_mode": "controller_handed",
+  "input_source": {
+    "/input/trigger": {"type":"button", "click":true},
+    "/input/grip": {"type":"button", "click":true}
+  }
+}

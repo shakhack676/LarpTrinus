@@ -1,0 +1,2 @@
+# Dedicated group access to virtual input. Grant only to trusted users.
+SUBSYSTEM=="misc", KERNEL=="uinput", GROUP="vrbridge", MODE="0660", OPTIONS+="static_node=uinput"
